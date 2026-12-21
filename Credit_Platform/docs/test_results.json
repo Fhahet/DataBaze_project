@@ -1,0 +1,203 @@
+{
+  "fn_risk_level": [
+    {
+      "borrower_id": 56121,
+      "matview_level": "HIGH",
+      "function_level": "HIGH"
+    },
+    {
+      "borrower_id": 70000,
+      "matview_level": "MEDIUM",
+      "function_level": "MEDIUM"
+    },
+    {
+      "borrower_id": 54734,
+      "matview_level": "LOW",
+      "function_level": "LOW"
+    }
+  ],
+  "limit_trigger": {
+    "ok": false,
+    "loan_id": 55521,
+    "income": "30000.00",
+    "attempted_amount": "18000.00",
+    "error": "Сумма кредита 18000.00 превышает 50% годового дохода заёмщика 55521 (максимум 15000.000)"
+  },
+  "audit_trigger": {
+    "application_id": 145647287,
+    "audit_row": {
+      "audit_id": 21,
+      "db_user": "credit_operator",
+      "table_name": "loan_applications",
+      "operation": "U",
+      "record_pk": "145647287",
+      "has_old_data": true,
+      "has_new_data": true
+    }
+  },
+  "roles": {
+    "credit_analyst": [
+      {
+        "sql": "SELECT count(*) FROM borrowers",
+        "expected_ok": false,
+        "actual_ok": false,
+        "error": "permission denied for table borrowers",
+        "result": null
+      },
+      {
+        "sql": "SELECT count(*) FROM v_borrowers_masked",
+        "expected_ok": true,
+        "actual_ok": true,
+        "error": null,
+        "result": [
+          [
+            2260668
+          ]
+        ]
+      },
+      {
+        "sql": "SELECT count(*) FROM v_risk_summary",
+        "expected_ok": true,
+        "actual_ok": true,
+        "error": null,
+        "result": [
+          [
+            153
+          ]
+        ]
+      },
+      {
+        "sql": "SELECT count(*) FROM mv_borrower_risk_profile",
+        "expected_ok": false,
+        "actual_ok": false,
+        "error": "permission denied for materialized view mv_borrower_risk_profile",
+        "result": null
+      },
+      {
+        "sql": "SELECT fn_risk_level(68355089)",
+        "expected_ok": true,
+        "actual_ok": true,
+        "error": null,
+        "result": [
+          [
+            "LOW"
+          ]
+        ]
+      }
+    ],
+    "credit_operator": [
+      {
+        "sql": "SELECT count(*) FROM borrowers",
+        "expected_ok": true,
+        "actual_ok": true,
+        "error": null,
+        "result": [
+          [
+            2260668
+          ]
+        ]
+      },
+      {
+        "sql": "DELETE FROM loan_applications WHERE application_id = 68355089",
+        "expected_ok": false,
+        "actual_ok": false,
+        "error": "permission denied for table loan_applications",
+        "result": null
+      },
+      {
+        "sql": "SELECT count(*) FROM audit_log",
+        "expected_ok": false,
+        "actual_ok": false,
+        "error": "permission denied for table audit_log",
+        "result": null
+      }
+    ],
+    "risk_manager": [
+      {
+        "sql": "SELECT count(*) FROM loans",
+        "expected_ok": true,
+        "actual_ok": true,
+        "error": null,
+        "result": [
+          [
+            2260668
+          ]
+        ]
+      },
+      {
+        "sql": "DELETE FROM loans WHERE loan_id = 68355089",
+        "expected_ok": false,
+        "actual_ok": false,
+        "error": "permission denied for table loans",
+        "result": null
+      },
+      {
+        "sql": "SELECT count(*) FROM audit_log",
+        "expected_ok": false,
+        "actual_ok": false,
+        "error": "permission denied for table audit_log",
+        "result": null
+      }
+    ],
+    "credit_committee": [
+      {
+        "sql": "SELECT count(*) FROM loans",
+        "expected_ok": true,
+        "actual_ok": true,
+        "error": null,
+        "result": [
+          [
+            2260668
+          ]
+        ]
+      },
+      {
+        "sql": "UPDATE loans SET status_code = 'CURRENT' WHERE loan_id = 68355089",
+        "expected_ok": false,
+        "actual_ok": false,
+        "error": "permission denied for table loans",
+        "result": null
+      }
+    ],
+    "auditor": [
+      {
+        "sql": "SELECT count(*) FROM borrowers",
+        "expected_ok": false,
+        "actual_ok": false,
+        "error": "permission denied for table borrowers",
+        "result": null
+      },
+      {
+        "sql": "SELECT count(*) FROM audit_log",
+        "expected_ok": true,
+        "actual_ok": true,
+        "error": null,
+        "result": [
+          [
+            19
+          ]
+        ]
+      },
+      {
+        "sql": "UPDATE audit_log SET new_data = '{}' WHERE audit_id = 1",
+        "expected_ok": false,
+        "actual_ok": false,
+        "error": "permission denied for table audit_log",
+        "result": null
+      }
+    ],
+    "db_admin": [
+      {
+        "sql": "SELECT count(*) FROM borrowers",
+        "expected_ok": true,
+        "actual_ok": true,
+        "error": null,
+        "result": [
+          [
+            2260668
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,309 @@
+      extname       | extversion 
+--------------------+------------
+ pg_stat_statements | 1.10
+ plpgsql            | 1.0
+(2 rows)
+
+        table_name        | table_size | indexes_size | total_size 
+--------------------------+------------+--------------+------------
+ borrowers                | 393 MB     | 396 MB       | 789 MB
+ loans                    | 265 MB     | 229 MB       | 494 MB
+ loan_applications        | 228 MB     | 128 MB       | 355 MB
+ mv_borrower_risk_profile | 205 MB     | 132 MB       | 337 MB
+ loan_servicing           | 206 MB     | 99 MB        | 304 MB
+ credit_profiles          | 165 MB     | 128 MB       | 293 MB
+ guarantors               | 68 MB      | 61 MB        | 129 MB
+ collaterals              | 22 MB      | 26 MB        | 49 MB
+ audit_log                | 16 kB      | 144 kB       | 192 kB
+ employees                | 8192 bytes | 32 kB        | 40 kB
+ loan_statuses            | 8192 bytes | 32 kB        | 40 kB
+ collateral_types         | 8192 bytes | 32 kB        | 40 kB
+ loan_purposes            | 8192 bytes | 16 kB        | 24 kB
+ loan_grade_rates         | 8192 bytes | 16 kB        | 24 kB
+(14 rows)
+
+ schemaname |         relname          | seq_scan | seq_tup_read | idx_scan | idx_tup_fetch | n_tup_ins | n_tup_upd | n_tup_del 
+------------+--------------------------+----------+--------------+----------+---------------+-----------+-----------+-----------
+ public     | loans                    |      454 |    110766544 |  3006068 |       5583336 |   2261668 |         0 |         0
+ public     | loan_servicing           |      113 |     67821040 |      151 |           817 |   2261668 |         1 |         0
+ public     | borrowers                |      130 |     65560372 |  7241623 |       7246009 |   2263671 |         3 |         3
+ public     | credit_profiles          |       98 |     42953692 |      132 |            62 |   2262668 |         0 |         0
+ public     | mv_borrower_risk_profile |       41 |     29388684 |        7 |       2260784 |   2260669 |         0 |         1
+ public     | loan_applications        |       63 |     18086346 |  2261743 |       2262292 |   2261671 |         4 |         3
+ public     | collaterals              |       31 |      1164762 |       26 |       4367355 |    291291 |         0 |         0
+ public     | guarantors               |       27 |       905554 |       14 |             0 |    452873 |         0 |         0
+ public     | loan_grade_rates         |       17 |          560 |  2261703 |       2261668 |        35 |         0 |         0
+ public     | loan_purposes            |       19 |          252 |  2261685 |       2261671 |        14 |         0 |         0
+ public     | audit_log                |       42 |           82 |        3 |             6 |        20 |         0 |         0
+ public     | loan_statuses            |       11 |           81 |  2261729 |       2261720 |         9 |         0 |         0
+ public     | employees                |        6 |           40 |  2261681 |       2261671 |        10 |         0 |         0
+ public     | collateral_types         |        2 |            0 |   291295 |        291291 |         4 |         0 |         0
+(14 rows)
+
+ schemaname |        table_name        |                index_name                | idx_scan | idx_tup_read | idx_tup_fetch | index_size 
+------------+--------------------------+------------------------------------------+----------+--------------+---------------+------------
+ public     | borrowers                | borrowers_pkey                           |  7241560 |      7241584 |       7241539 | 64 MB
+ public     | loans                    | loans_pkey                               |  3005917 |      3005919 |       3005845 | 64 MB
+ public     | loan_statuses            | loan_statuses_pkey                       |  2261729 |      2261720 |       2261720 | 16 kB
+ public     | loan_applications        | loan_applications_pkey                   |  2261728 |      2261735 |       2261700 | 64 MB
+ public     | loan_grade_rates         | loan_grade_rates_pkey                    |  2261703 |      2261668 |       2261668 | 16 kB
+ public     | loan_purposes            | loan_purposes_pkey                       |  2261685 |      2261671 |       2261671 | 16 kB
+ public     | employees                | employees_pkey                           |  2261681 |      2261671 |       2261671 | 16 kB
+ public     | collateral_types         | collateral_types_pkey                    |   291295 |       291291 |        291291 | 16 kB
+ public     | loan_servicing           | loan_servicing_pkey                      |      121 |      4521456 |           184 | 64 MB
+ public     | credit_profiles          | credit_profiles_pkey                     |       69 |           66 |            62 | 64 MB
+ public     | loans                    | idx_loans_borrower                       |       63 |           60 |            44 | 48 MB
+ public     | credit_profiles          | idx_credit_profiles_fico                 |       60 |     45213360 |             0 | 15 MB
+ public     | borrowers                | idx_borrowers_state                      |       48 |     36170691 |           890 | 49 MB
+ public     | loans                    | loans_application_id_key                 |       37 |      4521368 |             2 | 64 MB
+ public     | loan_servicing           | idx_servicing_last_payment_date          |       29 |     20350870 |           628 | 15 MB
+ public     | loans                    | idx_loans_issue_date_btree               |       20 |           16 |             0 | 15 MB
+ public     | loans                    | idx_loans_sub_grade                      |       15 |     11303340 |             0 | 15 MB
+ public     | loans                    | idx_loans_status_subgrade                |       13 |       106043 |             0 | 15 MB
+ public     | loan_applications        | idx_applications_officer                 |       12 |      9042675 |           592 | 15 MB
+ public     | collaterals              | idx_collaterals_loan                     |       12 |      3493884 |       3493884 | 6408 kB
+ public     | guarantors               | guarantors_pkey                          |       12 |      1810724 |             0 | 9944 kB
+ public     | borrowers                | idx_borrowers_income                     |       11 |         3358 |             0 | 49 MB
+ public     | collaterals              | idx_collaterals_type                     |        9 |       873471 |             0 | 2000 kB
+ public     | mv_borrower_risk_profile | idx_mv_borrower_risk_profile_borrower_id |        7 |      2260784 |       2260784 | 85 MB
+ public     | collaterals              | uq_collateral_loan_type                  |        5 |      1455785 |        873471 | 12 MB
+ public     | credit_profiles          | idx_credit_profiles_dti                  |        3 |         5133 |             0 | 49 MB
+ public     | loans                    | idx_loans_title_fts                      |        3 |         2487 |             0 | 7192 kB
+ public     | audit_log                | audit_log_pkey                           |        3 |            6 |             5 | 16 kB
+ public     | loan_applications        | idx_applications_borrower                |        3 |            3 |             0 | 48 MB
+ public     | borrowers                | borrowers_email_key                      |        2 |      4521339 |           119 | 144 MB
+ public     | borrowers                | borrowers_passport_no_key                |        2 |      4521339 |           119 | 91 MB
+ public     | guarantors               | guarantors_passport_no_key               |        2 |       905362 |             0 | 18 MB
+ public     | loan_servicing           | idx_servicing_outstanding_partial        |        1 |            5 |             5 | 19 MB
+ public     | audit_log                | idx_audit_log_old_data_gin               |        0 |            0 |             0 | 32 kB
+ public     | mv_borrower_risk_profile | idx_mv_borrower_risk_profile_state       |        0 |            0 |             0 | 47 MB
+ public     | audit_log                | idx_audit_log_new_data_gin               |        0 |            0 |             0 | 32 kB
+ public     | guarantors               | uq_guarantor_loan_passport               |        0 |            0 |             0 | 23 MB
+ public     | collaterals              | collaterals_pkey                         |        0 |            0 |             0 | 6408 kB
+ public     | loans                    | idx_loans_issue_date_brin                |        0 |            0 |             0 | 24 kB
+ public     | employees                | employees_email_key                      |        0 |            0 |             0 | 16 kB
+ public     | loan_statuses            | loan_statuses_source_status_key          |        0 |            0 |             0 | 16 kB
+ public     | collateral_types         | collateral_types_type_code_key           |        0 |            0 |             0 | 16 kB
+ public     | guarantors               | idx_guarantors_loan                      |        0 |            0 |             0 | 9952 kB
+ public     | audit_log                | idx_audit_log_changed_at_brin            |        0 |            0 |             0 | 24 kB
+ public     | audit_log                | idx_audit_log_table_operation            |        0 |            0 |             0 | 16 kB
+(45 rows)
+
+ schemaname |         relname          | heap_blks_read | heap_blks_hit | idx_blks_read | idx_blks_hit | toast_blks_read | toast_blks_hit 
+------------+--------------------------+----------------+---------------+---------------+--------------+-----------------+----------------
+ public     | borrowers                |        2107011 |      16877617 |        131312 |     41989973 |               0 |              0
+ public     | loans                    |        1042027 |      18431241 |         50549 |     22362642 |               0 |              0
+ public     | loan_servicing           |         860907 |       4583579 |         20386 |      6698707 |                 |               
+ public     | credit_profiles          |         642222 |       4580652 |          4063 |      6721058 |                 |               
+ public     | loan_applications        |         519189 |      13665552 |         18577 |     13458401 |                 |               
+ public     | mv_borrower_risk_profile |         382365 |       2376155 |         10897 |     13293567 |               0 |              0
+ public     | guarantors               |          32901 |        933784 |          8969 |      3213807 |                 |               
+ public     | collaterals              |          17938 |       4951489 |          7489 |      1251308 |                 |               
+ public     | loan_purposes            |              7 |       4523380 |             9 |      2261702 |                 |               
+ public     | loan_statuses            |              5 |       4523409 |            13 |      2261793 |                 |               
+ public     | loan_grade_rates         |              5 |       4523416 |             7 |      2261741 |                 |               
+ public     | audit_log                |              3 |            40 |            20 |          211 |               0 |              0
+ public     | employees                |              3 |       4523362 |            12 |      2261706 |                 |               
+ public     | collateral_types         |              1 |        582588 |             5 |       291307 |                 |               
+(14 rows)
+
+ calls | total_exec_ms | mean_exec_ms |  rows   |                                                                                        query                                                                                         
+-------+---------------+--------------+---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    25 |          0.87 |         0.03 |      25 | SELECT coalesce(sum(l.installment) FILTER (WHERE ls.is_active), $2),                                                                                                                +
+       |               |              |         |            coalesce(bool_or(ls.is_default), $3)                                                                                                                                     +
+       |               |              |         |                                              FROM loans l                                                                                                                           +
+       |               |              |         |      
+    25 |          0.46 |         0.02 |      25 | SELECT cp.delinq_2yrs                                                                                                                                                               +
+       |               |              |         |                           FROM credit_profiles cp                                                                                                                                   +
+       |               |              |         |      WHERE cp.borrower_id = p_borrower_id
+    25 |          0.47 |         0.02 |      25 | SELECT annual_income                                                                                                                                                                +
+       |               |              |         |                           FROM borrowers                                                                                                                                            +
+       |               |              |         |      WHERE borrower_id = p_borrower_id
+    10 |         55.74 |         5.57 |      10 | SELECT                                                                                                                                                                              +
+       |               |              |         |             b.borrower_id,                                                                                                                                                          +
+       |               |              |         |             b.first_name_masked,                                                                                                                                                    +
+       |               |              |         |             b.last_name_masked,                                                                                                                                                     +
+       |               |              |         |             b.age_years,                                                                                                                                                            +
+       |               |              |         |             b.addr_state,                                                                                                                                                           +
+       |               |              |         |             b.zip_code,                                                                                                                                                             +
+       |               |              |         |       
+    10 |          0.40 |         0.04 |       0 | SET ROLE "credit_analyst"
+     5 |         25.82 |         5.16 |       5 | SELECT                                                                                                                                                                              +
+       |               |              |         |             b.borrower_id,                                                                                                                                                          +
+       |               |              |         |             b.first_name,                                                                                                                                                           +
+       |               |              |         |             b.last_name,                                                                                                                                                            +
+       |               |              |         |             b.addr_state,                                                                                                                                                           +
+       |               |              |         |             b.annual_income,                                                                                                                                                        +
+       |               |              |         |             cp.fico_low,                                                                                                                                                            +
+       |               |              |         |             cp.
+     1 |          0.37 |         0.37 |      14 | SELECT                                                                                                                                                                              +
+       |               |              |         |     schemaname,                                                                                                                                                                     +
+       |               |              |         |     relname,                                                                                                                                                                        +
+       |               |              |         |     heap_blks_read,                                                                                                                                                                 +
+       |               |              |         |     heap_blks_hit,                                                                                                                                                                  +
+       |               |              |         |     idx_blks_read,                                                                                                                                                                  +
+       |               |              |         |     idx_blks_hit,                                                                                                                                                                   +
+       |               |              |         |     toast_blks_read,                                                                                                                                                                +
+       |               |              |         |     toast_blks_hit                                                                                                                                                                  +
+       |               |              |         | FROM pg_statio_user_tables                                                                                                                                                          +
+       |               |              |         | O
+     1 |          0.99 |         0.99 |       0 | ALTER TABLE pg_temp_3.pg_temp_16660_2 ADD COLUMN newdata pg_temp_3.pg_temp_16660
+     1 |          1.41 |         1.41 |      45 | SELECT                                                                                                                                                                              +
+       |               |              |         |     schemaname,                                                                                                                                                                     +
+       |               |              |         |     relname AS table_name,                                                                                                                                                          +
+       |               |              |         |     indexrelname AS index_name,                                                                                                                                                     +
+       |               |              |         |     idx_scan,                                                                                                                                                                       +
+       |               |              |         |     idx_tup_read,                                                                                                                                                                   +
+       |               |              |         |     idx_tup_fetch,                                                                                                                                                                  +
+       |               |              |         |     pg_size_pretty(pg_relation_size(indexrelid)
+     1 |        286.17 |       286.17 |     139 | WITH monthly AS (                                                                                                                                                                   +
+       |               |              |         |     SELECT                                                                                                                                                                          +
+       |               |              |         |         date_trunc($1, issue_date)::date AS month,                                                                                                                                  +
+       |               |              |         |         count(*) AS loans_count,                                                                                                                                                    +
+       |               |              |         |         sum(funded_amount) AS funded_total                                                                                                                                          +
+       |               |              |         |     FROM loans                                                                                                                                                                      +
+       |               |              |         |     GROUP
+     1 |          0.50 |         0.50 |       0 | ANALYZE pg_temp_3.pg_temp_16660_2
+     1 |      32508.72 |     32508.72 | 2260668 | REFRESH MATERIALIZED VIEW CONCURRENTLY mv_borrower_risk_profile
+     1 |         41.41 |        41.41 |       1 | select count(*) from mv_borrower_risk_profile
+     1 |      14989.90 |     14989.90 |       2 | INSERT INTO pg_temp_3.pg_temp_16660_2 SELECT mv.ctid AS tid, newdata.*::pg_temp_3.pg_temp_16660 AS newdata FROM public.mv_borrower_risk_profile mv FULL JOIN pg_temp_3.pg_temp_16660
+     1 |        613.60 |       613.60 |   84171 | SELECT                                                                                                                                                                              +
+       |               |              |         |     l.loan_id,                                                                                                                                                                      +
+       |               |              |         |     l.borrower_id,                                                                                                                                                                  +
+       |               |              |         |     l.funded_amount,                                                                                                                                                                +
+       |               |              |         |     cs.collateral_value,                                                                                                                                                            +
+       |               |              |         |     round($1 * cs.collateral_value / NULLIF(l.funded_amount, $2), $3) AS coverage_pct,                                                                                              +
+       |               |              |         |     ro
+     1 |       1624.67 |      1624.67 |     491 | SELECT                                                                                                                                                                              +
+       |               |              |         |     p.purpose_name,                                                                                                                                                                 +
+       |               |              |         |     g.grade,                                                                                                                                                                        +
+       |               |              |         |     l.status_code,                                                                                                                                                                  +
+       |               |              |         |     count(*) AS loans_count,                                                                                                                                                        +
+       |               |              |         |     round(sum(l.funded_amount), $1) AS funded_total,                                                                                                                                +
+       |               |              |         |     round(avg(l.interest_rate), $2) AS 
+     1 |        122.01 |       122.01 |       3 | SELECT                                                                                                                                                                              +
+       |               |              |         |     l.sub_grade,                                                                                                                                                                    +
+       |               |              |         |     count(*) AS loans_count,                                                                                                                                                        +
+       |               |              |         |     round(sum(l.funded_amount), $1) AS funded_total,                                                                                                                                +
+       |               |              |         |     round(sum(GREATEST(l.funded_amount - s.total_principal_received, $2)),
+     1 |          3.29 |         3.29 |      10 | SELECT                                                                                                                                                                              +
+       |               |              |         |     borrower_id,                                                                                                                                                                    +
+       |               |              |         |     fn_risk_level(borrower_id) AS risk_level                                                                                                                                        +
+       |               |              |         | FROM borrowers                                                                                                                                                                      +
+       |               |              |         | ORDER BY borrower_id                                                                                                                                                                +
+       |               |              |         | LIMIT $1
+     1 |       4943.22 |      4943.22 |     150 | WITH borrower_income AS (                                                                                                                                                           +
+       |               |              |         |     SELECT                                                                                                                                                                          +
+       |               |              |         |         l.borrower_id,                                                                                                                                                              +
+       |               |              |         |         b.addr_state,                                                                                                                                                               +
+       |               |              |         |         SUM(s.total_interest_received + s.total_late_fees + s.recoveries) AS gross_income,                                                                                          +
+       |               |              |         |        
+     1 |          2.91 |         2.91 |       0 | DROP TABLE pg_temp_3.pg_temp_16660_2, pg_temp_3.pg_temp_16660
+(20 rows)
+
+ calls | total_exec_ms | mean_exec_ms |  rows   |                                                                                        query                                                                                         
+-------+---------------+--------------+---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     1 |      32508.72 |     32508.72 | 2260668 | REFRESH MATERIALIZED VIEW CONCURRENTLY mv_borrower_risk_profile
+     1 |      14989.90 |     14989.90 |       2 | INSERT INTO pg_temp_3.pg_temp_16660_2 SELECT mv.ctid AS tid, newdata.*::pg_temp_3.pg_temp_16660 AS newdata FROM public.mv_borrower_risk_profile mv FULL JOIN pg_temp_3.pg_temp_16660
+     1 |       5055.25 |      5055.25 |       0 | SELECT newdata.*::pg_temp_3.pg_temp_16660 FROM pg_temp_3.pg_temp_16660 newdata WHERE newdata.* IS NOT NULL AND EXISTS (SELECT $1 FROM pg_temp_3.pg_temp_16660 newdata2 WHERE newdata
+     1 |       4943.22 |      4943.22 |     150 | WITH borrower_income AS (                                                                                                                                                           +
+       |               |              |         |     SELECT                                                                                                                                                                          +
+       |               |              |         |         l.borrower_id,                                                                                                                                                              +
+       |               |              |         |         b.addr_state,                                                                                                                                                               +
+       |               |              |         |         SUM(s.total_interest_received + s.total_late_fees + s.recoveries) AS gross_income,                                                                                          +
+       |               |              |         |        
+     1 |       2260.52 |      2260.52 |       5 | WITH loan_result AS (                                                                                                                                                               +
+       |               |              |         |     SELECT                                                                                                                                                                          +
+       |               |              |         |         l.loan_id,                                                                                                                                                                  +
+       |               |              |         |         l.borrower_id,                                                                                                                                                              +
+       |               |              |         |         l.funded_amount,                                                                                                                                                            +
+       |               |              |         |         l.status_code,                                                                                                                                                              +
+       |               |              |         |         s.outstanding_principal,                                                                                                                                                    +
+       |               |              |         |         s.total_principa
+     1 |       1624.67 |      1624.67 |     491 | SELECT                                                                                                                                                                              +
+       |               |              |         |     p.purpose_name,                                                                                                                                                                 +
+       |               |              |         |     g.grade,                                                                                                                                                                        +
+       |               |              |         |     l.status_code,                                                                                                                                                                  +
+       |               |              |         |     count(*) AS loans_count,                                                                                                                                                        +
+       |               |              |         |     round(sum(l.funded_amount), $1) AS funded_total,                                                                                                                                +
+       |               |              |         |     round(avg(l.interest_rate), $2) AS 
+     1 |        613.60 |       613.60 |   84171 | SELECT                                                                                                                                                                              +
+       |               |              |         |     l.loan_id,                                                                                                                                                                      +
+       |               |              |         |     l.borrower_id,                                                                                                                                                                  +
+       |               |              |         |     l.funded_amount,                                                                                                                                                                +
+       |               |              |         |     cs.collateral_value,                                                                                                                                                            +
+       |               |              |         |     round($1 * cs.collateral_value / NULLIF(l.funded_amount, $2), $3) AS coverage_pct,                                                                                              +
+       |               |              |         |     ro
+     1 |        286.17 |       286.17 |     139 | WITH monthly AS (                                                                                                                                                                   +
+       |               |              |         |     SELECT                                                                                                                                                                          +
+       |               |              |         |         date_trunc($1, issue_date)::date AS month,                                                                                                                                  +
+       |               |              |         |         count(*) AS loans_count,                                                                                                                                                    +
+       |               |              |         |         sum(funded_amount) AS funded_total                                                                                                                                          +
+       |               |              |         |     FROM loans                                                                                                                                                                      +
+       |               |              |         |     GROUP
+     1 |        213.55 |       213.55 |       0 | ANALYZE pg_temp_3.pg_temp_16660
+     1 |        213.23 |       213.23 |       3 | SELECT                                                                                                                                                                              +
+       |               |              |         |     risk_level,                                                                                                                                                                     +
+       |               |              |         |     count(*) AS borrowers_count,                                                                                                                                                    +
+       |               |              |         |     round(avg(annual_income), $1) AS avg_income,                                                                                                                                    +
+       |               |              |         |     round(sum(total_outstanding), $2) AS outstanding_total                                                                                                                          +
+       |               |              |         | FROM mv_borrower
+     1 |        122.01 |       122.01 |       3 | SELECT                                                                                                                                                                              +
+       |               |              |         |     l.sub_grade,                                                                                                                                                                    +
+       |               |              |         |     count(*) AS loans_count,                                                                                                                                                        +
+       |               |              |         |     round(sum(l.funded_amount), $1) AS funded_total,                                                                                                                                +
+       |               |              |         |     round(sum(GREATEST(l.funded_amount - s.total_principal_received, $2)),
+    10 |         55.74 |         5.57 |      10 | SELECT                                                                                                                                                                              +
+       |               |              |         |             b.borrower_id,                                                                                                                                                          +
+       |               |              |         |             b.first_name_masked,                                                                                                                                                    +
+       |               |              |         |             b.last_name_masked,                                                                                                                                                     +
+       |               |              |         |             b.age_years,                                                                                                                                                            +
+       |               |              |         |             b.addr_state,                                                                                                                                                           +
+       |               |              |         |             b.zip_code,                                                                                                                                                             +
+       |               |              |         |       
+     1 |         41.41 |        41.41 |       1 | select count(*) from mv_borrower_risk_profile
+     5 |         25.82 |         5.16 |       5 | SELECT                                                                                                                                                                              +
+       |               |              |         |             b.borrower_id,                                                                                                                                                          +
+       |               |              |         |             b.first_name,                                                                                                                                                           +
+       |               |              |         |             b.last_name,                                                                                                                                                            +
+       |               |              |         |             b.addr_state,                                                                                                                                                           +
+       |               |              |         |             b.annual_income,                                                                                                                                                        +
+       |               |              |         |             cp.fico_low,                                                                                                                                                            +
+       |               |              |         |             cp.
+     1 |          7.50 |         7.50 |      14 | SELECT                                                                                                                                                                              +
+       |               |              |         |     relname AS table_name,                                                                                                                                                          +
+       |               |              |         |     pg_size_pretty(pg_relation_size(relid)) AS table_size,                                                                                                                          +
+       |               |              |         |     pg_size_pretty(pg_indexes_size(relid)) AS indexes_size,                                                                                                                         +
+       |               |              |         |     pg_size_pretty(pg_total
+     1 |          4.14 |         4.14 |      50 | SELECT                                                                                                                                                                              +
+       |               |              |         |     l.loan_id,                                                                                                                                                                      +
+       |               |              |         |     l.listing_title,                                                                                                                                                                +
+       |               |              |         |     l.funded_amount,                                                                                                                                                                +
+       |               |              |         |     l.status_code,                                                                                                                                                                  +
+       |               |              |         |     b.addr_state                                                                                                                                                                    +
+       |               |              |         | FROM loans l                                                                                                                                                                        +
+       |               |              |         | JOIN borrowers b USING (borrower_id)                                                                                                                                                +
+       |               |              |         | WHERE to_tsvector($1, coalesce
+     1 |          3.29 |         3.29 |      10 | SELECT                                                                                                                                                                              +
+       |               |              |         |     borrower_id,                                                                                                                                                                    +
+       |               |              |         |     fn_risk_level(borrower_id) AS risk_level                                                                                                                                        +
+       |               |              |         | FROM borrowers                                                                                                                                                                      +
+       |               |              |         | ORDER BY borrower_id                                                                                                                                                                +
+       |               |              |         | LIMIT $1
+     1 |          2.91 |         2.91 |       0 | DROP TABLE pg_temp_3.pg_temp_16660_2, pg_temp_3.pg_temp_16660
+     1 |          1.41 |         1.41 |      45 | SELECT                                                                                                                                                                              +
+       |               |              |         |     schemaname,                                                                                                                                                                     +
+       |               |              |         |     relname AS table_name,                                                                                                                                                          +
+       |               |              |         |     indexrelname AS index_name,                                                                                                                                                     +
+       |               |              |         |     idx_scan,                                                                                                                                                                       +
+       |               |              |         |     idx_tup_read,                                                                                                                                                                   +
+       |               |              |         |     idx_tup_fetch,                                                                                                                                                                  +
+       |               |              |         |     pg_size_pretty(pg_relation_size(indexrelid)
+     1 |          0.99 |         0.99 |       0 | ALTER TABLE pg_temp_3.pg_temp_16660_2 ADD COLUMN newdata pg_temp_3.pg_temp_16660
+(20 rows)
+
+   database   |  size   
+--------------+---------
+ lending_club | 2759 MB
+(1 row)
+

@@ -1,0 +1,4 @@
+application_id,borrower_id,assigned_officer_id,requested_amount,requested_term_months,purpose_code,application_type,application_date,decision,decision_date
+900000000001,900000000001,1,10000.00,36,debt_consolidation,Individual,2025-01-15,APPROVED,2025-01-15
+900000000002,900000000002,2,15000.00,60,credit_card,Joint App,2025-02-03,APPROVED,2025-02-04
+900000000003,900000000003,7,25000.00,36,major_purchase,Individual,2025-03-20,APPROVED,2025-03-21

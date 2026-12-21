@@ -1,0 +1,4 @@
+borrower_id,first_name,last_name,birth_date,passport_no,phone,email,addr_state,zip_code,home_ownership,annual_income,employment_title,employment_length,verification_status
+900000000001,Alex,Morgan,1984-05-12,LCB900000000001,+1-555-010-0001,alex.morgan@example.test,CA,941xx,MORTGAGE,120000.00,Software Engineer,8,Verified
+900000000002,Emma,Clark,1990-11-03,LCB900000000002,+1-555-010-0002,emma.clark@example.test,NY,100xx,RENT,85000.00,Teacher,6,Not Verified
+900000000003,Noah,Lewis,1978-02-20,LCB900000000003,+1-555-010-0003,noah.lewis@example.test,TX,752xx,OWN,150000.00,Sales Manager,10,Source Verified
